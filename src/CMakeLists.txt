@@ -511,10 +511,12 @@ target_include_directories(${target}
         $<INSTALL_INTERFACE:${QSK_INSTALL_HEADERS}>)
 
 target_link_libraries(${target}
-    PUBLIC Qt::Core Qt::CorePrivate Qt::Quick Qt::QuickPrivate)
+    PUBLIC Qt::Core Qt::CorePrivate Qt6Gui_arm64-v8a Qt6Qml_arm64-v8a Qt6Quick_arm64-v8a)
+    # PUBLIC Qt::Core Qt::CorePrivate Qt::Quick Qt::QuickPrivate)
 
 if (QT_VERSION_MAJOR VERSION_GREATER 5)
-    target_link_libraries(${target} PUBLIC Qt::OpenGL Qt::OpenGLPrivate)
+    target_link_libraries(${target} PUBLIC Qt6OpenGL_arm64-v8a)
+    # target_link_libraries(${target} PUBLIC Qt::OpenGL Qt::OpenGLPrivate)
 endif()
 
 if(ENABLE_HUNSPELL)
@@ -572,7 +574,7 @@ install(EXPORT ${PACKAGE_NAME}Targets
         ${PACKAGE_LOCATION})
 
 if (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
-    install(FILES $<TARGET_PDB_FILE:${target}> 
-        DESTINATION 
+    install(FILES $<TARGET_PDB_FILE:${target}>
+        DESTINATION
             ${QSK_INSTALL_LIBS} OPTIONAL)
 endif()

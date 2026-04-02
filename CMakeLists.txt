@@ -5,6 +5,23 @@
 
 cmake_minimum_required(VERSION 3.16.3)
 
+link_directories(/opt/qt/6.7.3/android_arm64_v8a/lib/)
+include_directories(/opt/qt/6.7.3/android_arm64_v8a/include/)
+include_directories(/opt/qt/6.7.3/android_arm64_v8a/include/QtGui)
+include_directories(/opt/qt/6.7.3/android_arm64_v8a/include/QtGui/6.7.3/)
+include_directories(/opt/qt/6.7.3/android_arm64_v8a/include/QtGui/6.7.3/QtGui)
+include_directories(/opt/qt/6.7.3/android_arm64_v8a/include/QtQuick)
+include_directories(/opt/qt/6.7.3/android_arm64_v8a/include/QtQuick/6.7.3)
+include_directories(/opt/qt/6.7.3/android_arm64_v8a/include/QtQuick/6.7.3/QtQuick)
+include_directories(/opt/qt/6.7.3/android_arm64_v8a/include/QtQml)
+include_directories(/opt/qt/6.7.3/android_arm64_v8a/include/QtQml/6.7.3)
+include_directories(/opt/qt/6.7.3/android_arm64_v8a/include/QtQml/6.7.3/QtQml)
+include_directories(/opt/qt/6.7.3/android_arm64_v8a/include/QtOpenGL)
+include_directories(/opt/qt/6.7.3/android_arm64_v8a/include/QtOpenGL/6.7.3)
+include_directories(/opt/qt/6.7.3/android_arm64_v8a/include/QtOpenGL/6.7.3/QtOpenGL)
+
+# include_directories(/opt/android-ndk/sources/cxx-stl/llvm-libc++/include/experimental/)
+
 macro(qsk_setup_options)
 
     option(BUILD_PEDANTIC     "Enable pedantic compile flags ( only GNU/CLANG )" OFF)
@@ -81,7 +98,7 @@ endmacro()
 ############################################################################
 
 project(QSkinny
-    LANGUAGES C CXX 
+    LANGUAGES C CXX
     HOMEPAGE_URL "https://github.com/uwerat/qskinny"
     VERSION 0.8.0)
 
@@ -158,6 +175,7 @@ endif()
 if(BUILD_EXAMPLES OR BUILD_PLAYGROUND)
     add_subdirectory(support)
 endif()
+    add_subdirectory(support)
 
 if(BUILD_TOOLS)
     add_subdirectory(tools)
